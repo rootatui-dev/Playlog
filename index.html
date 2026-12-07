@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta name="description" content="Playlog - личная игровая коллекция со статусами прохождения.">
+  <title>Playlog - игровая коллекция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Playlog, главная">
+        <span class="brand-mark">P<span>.</span></span>
+        <span class="brand-name">playlog</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="#collection">Коллекция</a>
+        <a class="nav-link" href="#about">О проекте</a>
+        <a class="nav-link" id="adminNavLink" href="admin.html" hidden>Администрирование</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="connection-label" id="connectionLabel"><i></i> Проверка...</span>
+        <button class="button button-quiet" id="authButton" type="button">Войти</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL GAME LOG</p>
+          <h1 id="heroTitle">Играй в своём<br><em>ритме.</em></h1>
+          <p class="hero-description">Одна полка для всех игровых планов. Отмечай пройденное, сохраняй то, к чему хочется вернуться, и не теряй следующую игру.</p>
+          <a class="button button-dark" href="#collection">Открыть коллекцию <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация игровой коллекции">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card art-card-back"><span>01 / SAVE</span><strong>YOUR<br>STORY</strong><i>✳</i></div>
+          <div class="art-card art-card-front"><span>PLAYLOG ARCHIVE</span><strong>PLAY<br>MORE.</strong><div class="art-card-bottom"><small>COLLECTION № 001</small><b>↗</b></div></div>
+          <div class="art-sticker">GAME<br>ON<span>✳</span></div>
+          <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+        </div>
+        <div class="hero-index"><span>01</span><span class="index-rule"></span><span>COLLECT / TRACK / REPEAT</span></div>
+      </section>
+
+      <section class="collection-section" id="collection" aria-labelledby="collectionTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h2 id="collectionTitle">Моя коллекция<span class="heading-period">.</span></h2>
+          </div>
+          <button class="button button-accent" id="addGameButton" type="button"><span class="plus">+</span> Добавить игру</button>
+        </div>
+
+        <div class="stats-row" aria-label="Статистика коллекции">
+          <div class="stat-item"><span class="stat-number" id="totalCount">0</span><span class="stat-caption">Всего игр</span></div>
+          <div class="stat-item"><span class="stat-number" id="playingCount">0</span><span class="stat-caption"><i class="status-dot dot-playing"></i> Играю</span></div>
+          <div class="stat-item"><span class="stat-number" id="completedCount">0</span><span class="stat-caption"><i class="status-dot dot-completed"></i> Пройдено</span></div>
+          <div class="stat-item"><span class="stat-number" id="wishlistCount">0</span><span class="stat-caption"><i class="status-dot dot-wishlist"></i> Хочу</span></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="group" aria-label="Фильтр по статусу">
+            <button class="filter-tab active" data-filter="all" type="button">Все <span id="allTabCount">0</span></button>
+            <button class="filter-tab" data-filter="playing" type="button">Играю</button>
+            <button class="filter-tab" data-filter="completed" type="button">Прошёл</button>
+            <button class="filter-tab" data-filter="wishlist" type="button">Хочу</button>
+          </div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти игру..." autocomplete="off"><kbd> / </kbd></label>
+        </div>
+
+        <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-symbol">✳</div>
+          <h3>Здесь пока тихо</h3>
+          <p>Добавь первую игру или измени условия поиска.</p>
+          <button class="button button-dark" id="emptyAddButton" type="button">Добавить игру</button>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-mark">P.</div>
+        <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT PLAYLOG</p><h2>Не просто список.<br><em>Твоя история игр.</em></h2></div>
+        <p class="about-description">Playlog помогает вести личную игровую коллекцию: хранить планы, отмечать текущие прохождения и собирать список завершённых игр. Данные привязываются к аккаунту пользователя.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">P<span>.</span></span><span class="brand-name">playlog</span></a><span>Личная игровая коллекция</span><span>© 2026 PLAYLOG</span></footer>
+  </div>
+
+  <dialog class="modal" id="gameDialog" aria-labelledby="gameDialogTitle">
+    <form class="modal-card" id="gameForm">
+      <div class="modal-heading"><div><p class="eyebrow">COLLECTION ITEM</p><h2 id="gameDialogTitle">Новая игра</h2></div><button class="icon-button" type="button" data-close="gameDialog" aria-label="Закрыть">×</button></div>
+      <input type="hidden" id="gameId">
+      <label class="field-label" for="gameTitle">Название игры <span>*</span></label>
+      <input class="text-field" id="gameTitle" name="title" maxlength="90" required placeholder="Например, Hades II">
+      <div class="form-two-col">
+        <div><label class="field-label" for="gameGenre">Жанр</label><input class="text-field" id="gameGenre" name="genre" maxlength="50" placeholder="Рогалик, RPG..."></div>
+        <div><label class="field-label" for="gameStatus">Статус</label><select class="text-field" id="gameStatus" name="status"><option value="playing">Играю</option><option value="completed">Прошёл</option><option value="wishlist">Хочу пройти</option></select></div>
+      </div>
+      <div class="form-two-col">
+        <div><label class="field-label" for="gameRating">Оценка (от 1 до 10)</label><input class="text-field" id="gameRating" name="rating" type="number" min="1" max="10" step="1" placeholder="Например, 9"></div>
+        <div><label class="field-label" for="gameImageUrl">Ссылка на обложку</label><input class="text-field" id="gameImageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://..." autocomplete="url"></div>
+      </div>
+      <label class="field-label" for="gameDescription">Заметка</label>
+      <textarea class="text-field text-area" id="gameDescription" name="description" rows="3" maxlength="260" placeholder="Что хочется запомнить об игре..."></textarea>
+      <p class="form-note">Для обложки вставь прямую ссылку на изображение (JPG, PNG или WebP). Файл загружать на сайт не нужно.</p>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-close="gameDialog">Отмена</button><button class="button button-dark" type="submit" id="saveGameButton">Сохранить игру</button></div>
+      <p class="form-note" id="gameFormNote">Для сохранения в личной коллекции необходимо войти в аккаунт.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-narrow" id="authDialog" aria-labelledby="authDialogTitle">
+    <form class="modal-card" id="authForm">
+      <div class="modal-heading"><div><p class="eyebrow">WELCOME BACK</p><h2 id="authDialogTitle">Войти в Playlog</h2></div><button class="icon-button" type="button" data-close="authDialog" aria-label="Закрыть">×</button></div>
+      <div class="auth-switch"><button type="button" class="auth-mode active" data-mode="login">Вход</button><button type="button" class="auth-mode" data-mode="register">Регистрация</button></div>
+      <label class="field-label" for="authName" id="authNameLabel" hidden>Имя</label><input class="text-field" id="authName" maxlength="60" placeholder="Как к тебе обращаться" hidden>
+      <label class="field-label" for="authEmail">Электронная почта</label><input class="text-field" id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+      <label class="field-label" for="authPassword">Пароль</label><input class="text-field" id="authPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="Не менее 6 символов">
+      <button class="button button-dark button-wide" type="submit" id="authSubmit">Войти</button>
+      <p class="form-note" id="authNote">Аккаунт позволит хранить коллекцию отдельно от других пользователей.</p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

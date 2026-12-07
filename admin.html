@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Администрирование - Playlog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-shell admin-shell" id="adminShell" hidden>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">P<span>.</span></span><span class="brand-name">playlog</span></a>
+      <nav class="main-nav" aria-label="Основная навигация"><a class="nav-link" href="index.html">Коллекция</a><a class="nav-link active" id="adminNavLink" href="admin.html" hidden>Администрирование</a></nav>
+      <div class="topbar-actions"><span class="connection-label" id="connectionLabel"><i></i> Проверка...</span><a class="button button-quiet" href="index.html">На сайт</a></div>
+    </header>
+    <main class="admin-main" id="adminMain" hidden>
+      <div class="admin-title-row"><div><p class="eyebrow">CONTROL ROOM / PLAYLOG</p><h1>Панель управления<span class="heading-period">.</span></h1><p class="admin-subtitle">Управление записями игровой коллекции.</p></div><div class="admin-count"><strong id="adminCount">0</strong><span>записей</span></div></div>
+      <section class="admin-content" id="adminContent" hidden>
+        <div class="admin-toolbar"><div><h2>Все игры</h2><p>Редактирование и удаление записей.</p></div><input class="text-field admin-search" id="adminSearch" type="search" placeholder="Поиск по названию"></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Название</th><th>Жанр</th><th>Статус</th><th>Оценка</th><th>Владелец</th><th>Действия</th></tr></thead><tbody id="adminTableBody"></tbody></table></div>
+        <div class="admin-empty" id="adminEmpty" hidden>Записей пока нет.</div>
+      </section>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">P<span>.</span></span><span class="brand-name">playlog</span></a><span>Администрирование</span><span>© 2026 PLAYLOG</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
